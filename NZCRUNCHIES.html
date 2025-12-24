@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NZ Crunchies Merchandising</title>
+    <style>
+        /* --- CSS STYLES (The Look and Feel) --- */
+        :root {
+            --primary-color: #FF8C00; /* Snack Orange */
+            --secondary-color: #2E8B57; /* NZ Green */
+            --dark-text: #333;
+            --light-bg: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark-text);
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            padding: 0 15px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section (The big banner) */
+        .hero {
+            background-color: var(--secondary-color);
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?snack,chips'); /* Placeholder image */
+            background-size: cover;
+            background-position: center;
+            height: 80vh; /* 80% of the screen height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover { background: #e67e00; }
+
+        /* General Section Styles */
+        section {
+            padding: 60px 5%;
+        }
+
+        h2.section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+
+        /* About Section */
+        #about {
+            background: white;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Product Grid Section */
+        #products {
+            background: var(--light-bg);
+        }
+
+        .product-grid {
+            display: grid;
+            /* This makes it responsive automatically: */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            font-style: italic;
+        }
+        /* If you have real image URLs, use an <img> tag instead of the placeholder div above */
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 10px 0;
+            display: block;
+        }
+
+        /* Order Form Section */
+        #order {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .disclaimer {
+            font-size: 0.8rem;
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: black;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Tablet/Mobile adjustments */
+        @media (max-width: 768px) {
+            nav ul { display: none; } /* Hides menu links on small screens for simplicity */
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">KAORI</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#products">Flavors</a></li>
+            <li><a href="#order">Order Now</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <h1>The Ultimate Crunch Experience</h1>
+        <p>Premium New Zealand inspired snacks delivered to your door.</p>
+        <br>
+        <a href="#products" class="btn">View Our Flavors</a>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">About Our Business</h2>
+        <p>Welcome to KAORI! We are passionate about bringing the unique, bold flavors of New Zealand style crunchies to snack lovers everywhere. As specialized merchandisers, we ensure only the highest quality, crunchiest batches make it to our customers. We believe snacking should be an adventure.</p>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Our Signature Flavors</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #ffcc80;"><img src="nacho cheese.png" alt="nacho cheese" width="200" height="200"></div>
+                <div class="product-info">
+                    <h3>Nacho Cheese</h3>
+                    <p>Rich, creamy cheese flavor loaded onto a super crunchy base.</p>
+                    <span class="price">RM9.90 / pack</span>
+                    <button class="btn" onclick="addToCart('Cheese Supreme')">Add to Order</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #872761;"><img src="Udang Kayangan.png" alt="Udang Kayangan" width="200" height="200"></div>
+                <div class="product-info">
+                    <h3>Udang Kayangan</h3>
+                    <p>A smoky barbecue kick with just the right amount of heat.</p>
+                    <span class="price">RM9.90 / pack</span>
+                    <button class="btn" onclick="addToCart('Spicy BBQ')">Add to Order</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+               <div class="product-image-placeholder" style="background-color: #27a846;"><img src="Sate Kajang.png" alt="Sate Kajang" width="200" height="200"></div>
+                <div class="product-info">
+                    <h3>Sate Kajang</h3>
+                    <p>The classic tangy and savory combination that everyone loves.</p>
+                    <span class="price">RM9.90 / pack</span>
+                    <button class="btn" onclick="addToCart('Sour Cream & Chives')">Add to Order</button>
+                </div>
+            </div>
+
+<div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #cca22b;"><img src="Kari Kaww.png" alt="Kari Kaww" width="200" height="200"></div>
+                
+                <div class="product-info">
+                    <h3>Kari Kaww</h3>
+                    
+                    <p>Our newest flavor! Creamy salted egg yolk with a hint of spice.</p>
+                    
+                    <span class="price">RM9.90 / pack</span>
+                    
+                    <button class="btn" onclick="addToCart('Salted Egg Craze')">Add to Order</button>
+                </div>
+            </div>
+
+<div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #f2d174;"><img src="Honey Cheese.png" alt="Honey Cheese" width="200" height="200"></div>
+                
+                <div class="product-info">
+                    <h3>Honey Cheese</h3>
+                    
+                    <p>Our newest flavor! Creamy salted egg yolk with a hint of spice.</p>
+                    
+                    <span class="price">RM9.90 / pack</span>
+                    
+                    <button class="btn" onclick="addToCart('Salted Egg Craze')">Add to Order</button>
+                </div>
+            </div>
+
+<div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #d6a258;"><img src="Bolognese Italiano.png" alt="Bolognese Italiano" width="200" height="200"></div>
+                
+                <div class="product-info">
+                    <h3>Bolognese Italiano</h3>
+                    
+                    <p>Our newest flavor! Creamy salted egg yolk with a hint of spice.</p>
+                    
+                    <span class="price">RM9.90 / pack</span>
+                    
+                    <button class="btn" onclick="addToCart('Salted Egg Craze')">Add to Order</button>
+                </div>
+            </div>
+
+<div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #b37417;"><img src="Chocolate Supreme.png" alt="Chocolate Supreme" width="200" height="200"></div>
+                
+                <div class="product-info">
+                    <h3>Chcocolate Supreme</h3>
+                    
+                    <p>Our newest flavor! Creamy salted egg yolk with a hint of spice.</p>
+                    
+                    <span class="price">RM9.90 / pack</span>
+                    
+                    <button class="btn" onclick="addToCart('Salted Egg Craze')">Add to Order</button>
+                </div>
+            </div>
+
+<div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #e8e356;"><img src="Cheese Primo.png" alt="Cheese Primo" width="200" height="200"></div>
+                
+                <div class="product-info">
+                    <h3>Cheese Primo</h3>
+                    
+                    <p>Our newest flavor! Creamy salted egg yolk with a hint of spice.</p>
+                    
+                    <span class="price">RM9.90 / pack</span>
+                    
+                    <button class="btn" onclick="addToCart('Salted Egg Craze')">Add to Order</button>
+                </div>
+            </div>
+
+<div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #e63b1c;"><img src="Korean BBQ.png" alt="Korean BBQ" width="200" height="200"></div>
+                
+                <div class="product-info">
+                    <h3>Korean BBQ</h3>
+                    
+                    <p>Our newest flavor! Creamy salted egg yolk with a hint of spice.</p>
+                    
+                    <span class="price">RM9.90 / pack</span>
+                    
+                    <button class="btn" onclick="addToCart('Salted Egg Craze')">Add to Order</button>
+                </div>
+            </div>
+
+<div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #ffff00;"><img src="Korean BBQ.png" alt="Korean BBQ" width="200" height="200"></div>
+                
+                <div class="product-info">
+                    <h3>Golden Salted Egg</h3>
+                    
+                    <p>Our newest flavor! Creamy salted egg yolk with a hint of spice.</p>
+                    
+                    <span class="price">RM9.90 / pack</span>
+                    
+                    <button class="btn" onclick="addToCart('Salted Egg Craze')">Add to Order</button>
+                </div>
+            </div>
+
+<div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #cdf7f0;">Image: Seaweed Teriyaki</div>
+                
+                <div class="product-info">
+                    <h3>Seaweed Teriyaki</h3>
+                    
+                    <p>Our newest flavor! Creamy salted egg yolk with a hint of spice.</p>
+                    
+                    <span class="price">RM9.90 / pack</span>
+                    
+                    <button class="btn" onclick="addToCart('Salted Egg Craze')">Add to Order</button>
+                </div>
+            </div>
+
+<div class="product-card">
+                <div class="product-image-placeholder" style="background-color: #ba68c8;">Image: Tom Yum Seafood</div>
+                
+                <div class="product-info">
+                    <h3>Tom Yum Seafood</h3>
+                    
+                    <p>Our newest flavor! Creamy salted egg yolk with a hint of spice.</p>
+                    
+                    <span class="price">RM9.90 / pack</span>
+                    
+                    <button class="btn" onclick="addToCart('Salted Egg Craze')">Add to Order</button>
+                </div>
+            </div>
+
+    </section>
+
+    <section id="order">
+        <h2 class="section-title">Place A Wholesale Inquiry</h2>
+        <p style="text-align: center; margin-bottom: 20px;">Interested in stocking NZ Crunchies? Send us an inquiry below.</p>
+        
+        <form id="merchForm" onsubmit="submitOrder(event)">
+            <div class="form-group">
+                <label for="name">Business/Contact Name:</label>
+                <input type="text" id="name" required placeholder="John Doe Enterprises">
+            </div>
+            
+             <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" required placeholder="john@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="flavor">Primary Interest Flavor:</label>
+                <select id="flavor">
+                    <option value="cheese">Golden Cheese Supreme</option>
+                    <option value="bbq">Kiwi Spicy BBQ</option>
+                    <option value="sourcream">Sour Cream & Chives</option>
+                    <option value="mix">Mixed Cases</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message / Quantity Needed:</label>
+                <textarea id="message" rows="4" placeholder="I am interested in ordering 10 cases of..."></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">Send Inquiry</button>
+            <p class="disclaimer">*Demonstration only. No actual payment or data is sent.</p>
+        </form>
+    </section>
+    
+    <footer>
+        © 2023 NZ Crunchies Merchandising. All rights reserved.
+    </footer>
+
+
+    <script>
+        // This function runs when you click "Add to Order" on a product
+        function addToCart(productName) {
+            alert("Great choice! You've noted interest in: " + productName + ".\n\n(In a real store, this would add items to a shopping cart icon).");
+        }
+
+        // This function runs when you submit the form at the bottom
+        function submitOrder(event) {
+            // prevents the page from reloading
+            event.preventDefault(); 
+            
+            // Get the name the user typed
+            let customerName = document.getElementById('name').value;
+            
+            alert("Thanks, " + customerName + "!\n\nYour inquiry has been 'submitted'.\n\n(In a real website, this would email you the order details or connect to a payment processor).");
+            
+            // Clear the form
+            document.getElementById('merchForm').reset();
+        }
+    </script>
+
+</body>
+</html>
